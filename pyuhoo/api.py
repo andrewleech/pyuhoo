@@ -11,6 +11,7 @@ from .consts import (
 )
 from .endpoints import (
     API_URL_SCAFFOLD,
+    API_V2_URL_SCAFFOLD,
     APP_MUST_UPDATE,
     AUTH_URL_SCAFFOLD,
     DATA_HOUR,
@@ -45,9 +46,8 @@ class API(object):
     async def _request(
         self, method: str, scaffold: str, endpoint: str, data: Optional[dict] = None
     ):
-        headers = {}
-        if self._bearer_token:
-            headers.update({AUTHORIZATION: f"Bearer {self._bearer_token}"})
+        # the app sends an empty bearer token before login
+        headers = {AUTHORIZATION: f"Bearer {self._bearer_token or ''}"}
         if self._user_agent:
             headers.update({USER_AGENT: self._user_agent})
 
@@ -64,10 +64,10 @@ class API(object):
                     f"[_request] {resp.status} {method} {scaffold}/{endpoint}"
                 )
 
+                json = None
+                text = await resp.text()
                 if resp.content_type == "application/json":
                     json = await resp.json()
-                else:
-                    text = await resp.text()
 
                 resp.raise_for_status()
 
@@ -82,7 +82,8 @@ class API(object):
                     raise ForbiddenError(text) from None
                 else:
                     raise RequestError(
-                        f"Error requesting data from {scaffold}/{endpoint}: {err}"
+                        f"Error requesting data from {scaffold}/{endpoint}: {err}\n"
+                        f"Server response: {text}"
                     ) from None
 
             except ClientError as err:
@@ -137,7 +138,7 @@ class API(object):
         return resp
 
     async def data_latest(self) -> dict:
-        resp: dict = await self._request("get", API_URL_SCAFFOLD, DATA_LATEST)
+        resp: dict = await self._request("get", API_V2_URL_SCAFFOLD, DATA_LATEST)
         return resp
 
     async def data_hour(self, serial_number: str, prev_date_time: str) -> dict:

@@ -2,6 +2,7 @@
 
 # URL Endpoints
 API_URL_SCAFFOLD: str = "https://api.uhooinc.com/v1"
+API_V2_URL_SCAFFOLD: str = "https://api.uhooinc.com/v2"
 AUTH_URL_SCAFFOLD: str = "https://auth.uhooinc.com"
 
 # API Paths
