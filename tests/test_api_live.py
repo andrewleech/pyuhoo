@@ -40,6 +40,7 @@ USER_LOGIN_KEYS = [
     "systemTime",
     "paymentName",
     "billingRetry",
+    "businessAlert",
 ]
 
 USER_REFRESH_TOKEN_KEYS = [
@@ -48,7 +49,6 @@ USER_REFRESH_TOKEN_KEYS = [
     "billingRetry",
     "smartAlert",
     "gdpr",
-    "language",
     "Role",
     "paymentStatus",
     "passwordLastUpdate",
@@ -57,6 +57,8 @@ USER_REFRESH_TOKEN_KEYS = [
     "trialPeriod",
     "paymentRenewStatus",
     "productType",
+    "businessAlert",
+    "paymentExpires",
 ]
 
 DATA_LATEST_KEYS = ["devices", "userSettings", "systemTime"]
@@ -74,6 +76,7 @@ DATA_LATEST_DATA_KEYS = [
     "ozone",
     "no2",
     "virusScore",
+    "resetScore",
 ]
 DATA_LATEST_DEVICES_KEYS = [
     "name",
@@ -97,6 +100,10 @@ DATA_LATEST_DEVICES_KEYS = [
     "data",
     "offline_timestamp",
     "threshold",
+    "version",
+    "deviceType",
+    "connectionType",
+    "plan",
 ]
 
 
